@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Enrollments | AssessPro</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f5fa;
+            padding: 30px;
+            color: #202b45;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 {
+            font-size: 27px;
+        }
+
+        .back-btn, .add-btn, .delete-btn {
+            border: none;
+            padding: 11px 17px;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            background: #64748b;
+        }
+
+        .add-btn {
+            background: #3157d5;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5dbea;
+            border-radius: 7px;
+            background: white;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        th {
+            background: #f5f7fb;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 7px;
+            background: #eef3ff;
+        }
+
+        @media(max-width: 700px) {
+            body {
+                padding: 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Student Enrollments</h1>
+            <p>Assign subjects to students</p>
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="back-btn">
+            Back to Dashboard
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card">
+        <h2>Enroll New Student</h2>
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Select Student</label>
+                    <select name="student_id" required>
+                        <option value="">Choose Student</option>
+                        {% for student in students %}
+                            <option value="{{ student.id }}">
+                                {{ student.name }} - {{ student.roll_number }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label>Select Subject</label>
+                    <select name="subject_id" required>
+                        <option value="">Choose Subject</option>
+                        {% for subject in subjects %}
+                            <option value="{{ subject.id }}">
+                                {{ subject.subject_name }} ({{ subject.subject_code }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="add-btn">
+                    Enroll Student
+                </button>
+
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>All Enrollments ({{ enrollments|length }})</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Roll Number</th>
+                        <th>Subject</th>
+                        <th>Subject Code</th>
+                        <th>Course</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for enrollment in enrollments %}
+                    <tr>
+                        <td>{{ enrollment.student_name }}</td>
+                        <td>{{ enrollment.roll_number }}</td>
+                        <td>{{ enrollment.subject_name }}</td>
+                        <td>{{ enrollment.subject_code }}</td>
+                        <td>{{ enrollment.course_name }}</td>
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('delete_enrollment', enrollment_id=enrollment.id) }}"
+                                  onsubmit="return confirm('Remove this enrollment?');">
+
+                                <input type="hidden" name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <button type="submit" class="delete-btn">
+                                    Remove
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6">No enrollments found.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

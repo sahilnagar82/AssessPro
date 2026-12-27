@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | AssessPro</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; min-height: 100vh; display: grid;
+            place-items: center; background: #eef2ff;
+            font-family: Arial, sans-serif; padding: 20px;
+        }
+        .card {
+            width: 100%; max-width: 460px; background: white;
+            padding: 30px; border-radius: 16px;
+            box-shadow: 0 10px 35px #17255418;
+        }
+        h1 { color: #4338ca; }
+        input {
+            width: 100%; padding: 12px; margin: 8px 0;
+            border: 1px solid #cbd5e1; border-radius: 8px;
+        }
+        button {
+            width: 100%; padding: 13px; margin-top: 12px;
+            background: #4338ca; color: white; border: 0;
+            border-radius: 8px; cursor: pointer;
+        }
+        a { color: #4338ca; text-decoration: none; }
+        .message { padding: 10px; background: #f1f5f9; margin: 8px 0; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>AssessPro</h1>
+        <p>Create your student account</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="text" name="roll_number" placeholder="Roll Number" required>
+
+            <input type="number" name="semester" placeholder="Semester (1-12)"
+                   min="1" max="12" required>
+
+            <input type="text" name="section" placeholder="Section (Optional)">
+
+            <input type="password" name="password"
+                   placeholder="Password (minimum 8 characters)"
+                   minlength="8" required>
+
+            <input type="password" name="confirm_password"
+                   placeholder="Confirm Password" minlength="8" required>
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <p>Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+    </div>
+</body>
+</html>

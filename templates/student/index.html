@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | AssessPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>Assess<span>Pro</span></h2>
+        <p class="menu-title">STUDENT MENU</p>
+
+        <a class="active" href="{{ url_for('student_dashboard') }}">Dashboard</a>
+        <a href="#subjects">My Subjects</a>
+        <a href="#assessments">Available Assessments</a>
+        <a href="{{ url_for('student_results') }}">My Results</a>
+        <a href="{{ url_for('student_analytics') }}">
+    Performance Analytics
+</a>
+
+        <div class="sidebar-bottom">
+            <p>Logged in as</p>
+            <strong>{{ session.get('name') }}</strong>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Student Dashboard</h1>
+                <p>Welcome back, {{ session.get('name') }}!</p>
+            </div>
+            <div class="student-label">Student</div>
+        </header>
+
+        <section class="welcome">
+            <h2>Welcome to AssessPro!</h2>
+            <p>Manage your subjects, examinations and academic performance.</p>
+        </section>
+
+        <section class="profile-card">
+            <h2>My Profile</h2>
+            <div class="profile-grid">
+                <div>
+                    <span>Roll Number</span>
+                    <strong>{{ student.roll_number }}</strong>
+                </div>
+                <div>
+                    <span>Semester</span>
+                    <strong>{{ student.semester }}</strong>
+                </div>
+                <div>
+                    <span>Section</span>
+                    <strong>{{ student.section }}</strong>
+                </div>
+            </div>
+        </section>
+
+        <section id="subjects">
+            <h2 class="section-title">My Subjects</h2>
+            <div class="subject-grid">
+                {% for subject in subjects %}
+                <div class="subject-card">
+                    <h3>{{ subject.subject_name }}</h3>
+                    <p>Subject Code: {{ subject.subject_code }}</p>
+                </div>
+                {% else %}
+                <div class="empty-card">No subjects enrolled yet.</div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="assessments">
+            <h2 class="section-title">Available Assessments</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Assessment</th>
+                            <th>Subject</th>
+                            <th>Type</th>
+                            <th>Marks</th>
+                            <th>Duration</th>
+                            <th>Start Time</th>
+                            <th>End Time</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for assessment in assessments %}
+                        <tr>
+                            <td>{{ assessment.title }}</td>
+                            <td>{{ assessment.subject_name }}</td>
+                            <td>{{ assessment.assessment_type|capitalize }}</td>
+                            <td>{{ assessment.total_marks }}</td>
+                            <td>{{ assessment.duration_minutes or '-' }} min</td>
+                            <td>{{ assessment.start_time or 'Not scheduled' }}</td>
+                            <td>{{ assessment.end_time or 'Not scheduled' }}</td>
+                            <td>
+    {% if assessment.assessment_type == 'exam' %}
+    <form method="POST"
+          action="{{ url_for('start_exam', assessment_id=assessment.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="start-btn">Start Exam</button>
+    </form>
+    {% else %}
+        -
+    {% endif %}
+</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="8" class="empty-message">
+                                No published assessments available yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

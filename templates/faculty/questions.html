@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Questions | AssessPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/faculty.css') }}">
+</head>
+<body>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Question Management</h1>
+            <p>{{ assessment.title }} | {{ assessment.subject_name }}</p>
+        </div>
+        <span class="faculty-label">{{ assessment.status|title }}</span>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="notice">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="marks-overview">
+        <div>
+            <span>Total Marks</span>
+            <h2>{{ assessment.total_marks }}</h2>
+        </div>
+        <div>
+            <span>Marks Added</span>
+            <h2>{{ used_marks }}</h2>
+        </div>
+        <div>
+            <span>Remaining Marks</span>
+            <h2>{{ remaining_marks }}</h2>
+        </div>
+    </section>
+
+    {% if assessment.status == 'draft' and remaining_marks > 0 %}
+    <section class="recent-section">
+        <h2>Add New Question</h2>
+
+        <form method="POST" class="assessment-form">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Question</label>
+            <textarea name="question_text" rows="4"
+                      placeholder="Enter your question here..."
+                      required></textarea>
+
+            <label>Question Type</label>
+            <select name="question_type" id="question_type"
+                    onchange="toggleOptions()" required>
+                <option value="">Select question type</option>
+                <option value="mcq">Multiple Choice Question (MCQ)</option>
+                <option value="descriptive">Descriptive Question</option>
+            </select>
+
+            <div id="mcq_options" hidden>
+                <label>Option A</label>
+                <input type="text" name="option1">
+
+                <label>Option B</label>
+                <input type="text" name="option2">
+
+                <label>Option C</label>
+                <input type="text" name="option3">
+
+                <label>Option D</label>
+                <input type="text" name="option4">
+
+                <label>Correct Answer</label>
+                <select name="correct_option">
+                    <option value="">Select correct option</option>
+                    <option value="1">Option A</option>
+                    <option value="2">Option B</option>
+                    <option value="3">Option C</option>
+                    <option value="4">Option D</option>
+                </select>
+            </div>
+
+            <label>Question Marks</label>
+            <input type="number" name="marks"
+                   min="0.01" max="{{ remaining_marks }}"
+                   step="0.01" required>
+
+            <button class="create-btn" type="submit">
+                Add Question
+            </button>
+        </form>
+    </section>
+    {% endif %}
+
+    <section class="recent-section">
+        <h2>Added Questions ({{ questions|length }})</h2>
+
+        {% for question in questions %}
+        <div class="question-card">
+
+            <div class="question-heading">
+                <h3>Q{{ loop.index }}. {{ question.question_text }}</h3>
+                <span>{{ question.marks }} Marks</span>
+            </div>
+
+            <p class="question-type">
+                {{ question.question_type|title }}
+            </p>
+
+            {% if question.question_type == 'mcq' %}
+            <div class="option-list">
+                {% for option in question.options %}
+                <div class="option-item">
+                    {{ ["A", "B", "C", "D"][loop.index0] }}.
+                    {{ option.option_text }}
+
+                    {% if option.is_correct %}
+                        <span class="correct-label">Correct Answer</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+        </div>
+        {% else %}
+        <p>No questions added yet.</p>
+        {% endfor %}
+    </section>
+
+    <p style="margin-top:20px;">
+        <a href="{{ url_for('faculty_assessments') }}">← Back to Assessments</a>
+    </p>
+
+</main>
+
+<script>
+function toggleOptions() {
+    const type = document.getElementById("question_type").value;
+    const options = document.getElementById("mcq_options");
+
+    options.hidden = type !== "mcq";
+}
+</script>
+
+</body>
+</html>

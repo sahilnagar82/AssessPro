@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluate Student | AssessPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/faculty.css') }}">
+
+    <style>
+        .evaluation-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .student-info, .answer-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .answer-card h3 {
+            margin-bottom: 14px;
+            color: #26345a;
+        }
+
+        .student-answer {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 12px 0;
+            white-space: pre-wrap;
+        }
+
+        .marks-input, .feedback-input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            margin-top: 8px;
+        }
+
+        .feedback-input {
+            min-height: 75px;
+            resize: vertical;
+        }
+
+        .field-label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .save-btn {
+            background: #16a34a;
+            color: white;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #4f46e5;
+            text-decoration: none;
+        }
+
+        .mcq-note {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .flash-message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="evaluation-container">
+
+    <a href="{{ url_for('faculty_evaluations') }}" class="back-link">
+        ← Back to Evaluations
+    </a>
+
+    <div class="student-info">
+        <h1>Evaluate Student Answers</h1>
+        <br>
+        <p><strong>Student:</strong> {{ attempt.student_name }}</p>
+        <p><strong>Roll Number:</strong> {{ attempt.roll_number }}</p>
+        <p><strong>Assessment:</strong> {{ attempt.title }}</p>
+        <p><strong>Total Marks:</strong> {{ attempt.total_marks }}</p>
+        <p><strong>Current Score:</strong> {{ attempt.score or 0 }}</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        {% for answer in answers %}
+        <div class="answer-card">
+
+            <h3>Question {{ loop.index }}</h3>
+
+            <p>{{ answer.question_text }}</p>
+            <p><strong>Question Type:</strong> {{ answer.question_type|capitalize }}</p>
+            <p><strong>Maximum Marks:</strong> {{ answer.marks }}</p>
+
+            {% if answer.question_type == 'descriptive' %}
+
+                <label class="field-label">Student's Answer</label>
+
+                <div class="student-answer">
+                    {{ answer.answer_text or 'No answer provided.' }}
+                </div>
+
+                <label class="field-label">
+                    Awarded Marks (Maximum {{ answer.marks }})
+                </label>
+
+                <input
+                    class="marks-input"
+                    type="number"
+                    name="marks_{{ answer.answer_id }}"
+                    min="0"
+                    max="{{ answer.marks }}"
+                    step="0.01"
+                    value="{{ answer.awarded_marks if answer.awarded_marks is not none else '' }}"
+                    required
+                >
+
+                <label class="field-label">Faculty Feedback</label>
+
+                <textarea
+                    class="feedback-input"
+                    name="feedback_{{ answer.answer_id }}"
+                    placeholder="Write feedback for the student...">{{ answer.feedback or '' }}</textarea>
+
+            {% else %}
+
+                <p class="mcq-note">
+                    MCQ answer was evaluated automatically.
+                    Awarded Marks: {{ answer.awarded_marks or 0 }}
+                </p>
+
+            {% endif %}
+
+        </div>
+        {% else %}
+            <div class="answer-card">
+                No answers were found for this attempt.
+            </div>
+        {% endfor %}
+
+        {% if answers %}
+            <button type="submit" class="save-btn">
+                Save Evaluation & Generate Result
+            </button>
+        {% endif %}
+
+    </form>
+
+</div>
+
+</body>
+</html>

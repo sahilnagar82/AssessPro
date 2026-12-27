@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Management | AssessPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Faculty Management</h1>
+            <p>Manage faculty accounts and department details.</p>
+        </div>
+        <a class="action-btn" href="{{ url_for('add_faculty') }}">+ Add Faculty</a>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="notice">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="recent-section">
+        <h2>All Faculty Members ({{ faculty_members|length }})</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Employee ID</th>
+                        <th>Department</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for member in faculty_members %}
+                    <tr>
+                        <td>{{ member.name }}</td>
+                        <td>{{ member.email }}</td>
+                        <td>{{ member.employee_id }}</td>
+                        <td>{{ member.department }}</td>
+                        <td>
+                            <a class="edit-btn"
+                               href="{{ url_for('edit_faculty', faculty_id=member.id) }}">
+                                Edit
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for('delete_faculty', faculty_id=member.id) }}"
+                                  class="inline-form"
+                                  onsubmit="return confirm('Delete this faculty account?');">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="delete-btn" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No faculty members found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <p style="margin-top:20px;">
+        <a href="{{ url_for('admin_dashboard') }}">← Back to Dashboard</a>
+    </p>
+
+</main>
+</body>
+</html>

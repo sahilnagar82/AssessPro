@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Evaluation | AssessPro</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/faculty.css') }}">
+
+    <style>
+        .page-container {
+            padding: 30px;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #f8fafc;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .submitted {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .evaluated {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .action-btn {
+            background: #4f46e5;
+            color: white;
+            padding: 8px 13px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <div class="page-header">
+        <h1>Student Exam Evaluations</h1>
+        <p>Review submitted assessments and evaluate student answers.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Roll Number</th>
+                    <th>Assessment</th>
+                    <th>Subject</th>
+                    <th>MCQ Score</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for attempt in attempts %}
+                <tr>
+                    <td>{{ attempt.student_name }}</td>
+                    <td>{{ attempt.roll_number }}</td>
+                    <td>{{ attempt.assessment_title }}</td>
+                    <td>{{ attempt.subject_name }}</td>
+
+                    <td>
+                        {{ attempt.score or 0 }} / {{ attempt.total_marks }}
+                    </td>
+
+                    <td>
+                        <span class="status {{ attempt.status }}">
+                            {{ attempt.status|capitalize }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <a class="action-btn"
+                           href="{{ url_for('evaluate_attempt', attempt_id=attempt.attempt_id) }}">
+                            Evaluate
+                        </a>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="7" class="empty-message">
+                        No submitted exams available for evaluation.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <br>
+
+    <a href="{{ url_for('faculty_dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

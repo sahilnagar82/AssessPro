@@ -1,0 +1,446 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #1e293b;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #171b35;
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+.brand span {
+    color: #a5a4ff;
+}
+
+.menu-heading {
+    font-size: 11px;
+    color: #9298b5;
+    margin: 0 12px 15px;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    display: block;
+    color: #c7cbe0;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 8px;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #4145a0;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px 10px;
+    border-top: 1px solid #353a59;
+}
+
+.sidebar-bottom p {
+    color: #aeb3cc;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 18px;
+    border: 0;
+    border-radius: 7px;
+    background: #e84b61;
+    color: white;
+    cursor: pointer;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-size: 26px;
+}
+
+.topbar p {
+    color: #788198;
+    margin-top: 7px;
+}
+
+.faculty-label {
+    background: #e9eaff;
+    color: #4549a5;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #4145a0, #7775df);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.welcome h2 {
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #e3e3ff;
+    line-height: 1.6;
+}
+
+.faculty-info {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.welcome-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #ffffff30;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.section-title {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 220px));
+    gap: 18px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #1e293b0a;
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    margin-bottom: 17px;
+}
+
+.purple {
+    background: #eeeaff;
+    color: #7656d9;
+}
+
+.blue {
+    background: #e4f1ff;
+    color: #3984d8;
+}
+
+.stat-card p {
+    color: #788198;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    margin-top: 9px;
+}
+
+.recent-section {
+    background: white;
+    padding: 24px;
+    margin-top: 30px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.recent-section h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.subject-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.subject-code {
+    display: inline-block;
+    color: #4145a0;
+    background: #e9eaff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.subject-card h3 {
+    margin: 15px 0 8px;
+    font-size: 16px;
+}
+
+.subject-card p {
+    color: #788198;
+    font-size: 13px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+}
+
+th {
+    color: #747d92;
+    background: #f8f9fc;
+}
+
+@media (max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar-bottom {
+        margin-top: 20px;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+}
+
+.create-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #4145a0;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.assessment-form {
+    max-width: 700px;
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.assessment-form label {
+    display: block;
+    margin: 17px 0 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.assessment-form input,
+.assessment-form select,
+.assessment-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background: white;
+}
+
+.assessment-form textarea {
+    resize: vertical;
+}
+
+.assessment-form button {
+    margin-top: 22px;
+}
+
+.notice {
+    padding: 12px;
+    background: #eef2ff;
+    margin-top: 12px;
+    border-radius: 7px;
+}
+
+@media (max-width: 600px) {
+    .assessment-form {
+        padding: 18px;
+    }
+}
+
+.marks-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.marks-overview div {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px #1e293b0a;
+}
+
+.marks-overview span {
+    color: #788198;
+    font-size: 13px;
+}
+
+.marks-overview h2 {
+    margin-top: 10px;
+    color: #4145a0;
+}
+
+.question-card {
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.question-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.question-heading h3 {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.question-heading span {
+    color: #4145a0;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.question-type {
+    color: #788198;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.option-list {
+    margin-top: 15px;
+}
+
+.option-item {
+    padding: 10px;
+    background: #f8f9fc;
+    border-radius: 6px;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.correct-label {
+    color: #168653;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+.assessment-form {
+    max-width: 700px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.assessment-form label {
+    display: block;
+    margin: 17px 0 8px;
+    font-weight: 600;
+}
+
+.assessment-form input,
+.assessment-form select,
+.assessment-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    background: white;
+}
+
+.assessment-form textarea {
+    resize: vertical;
+}
+
+.assessment-form button {
+    margin-top: 20px;
+}

@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Assessments | AssessPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+    <style>
+        .assessment-container { padding: 30px; }
+        .assessment-container h1 { color: #1e293b; margin-bottom: 8px; }
+        .table-wrapper {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin-top: 25px;
+        }
+        table { width: 100%; border-collapse: collapse; min-width: 750px; }
+        th, td { padding: 14px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+        th { background: #f8fafc; color: #475569; }
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .draft { background: #fef3c7; color: #92400e; }
+        .published { background: #dcfce7; color: #166534; }
+        .closed { background: #fee2e2; color: #991b1b; }
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            color: #4338ca;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="assessment-container">
+
+    <h1>Manage Assessments</h1>
+    <p>View all exams, assignments and practical assessments.</p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Subject</th>
+                    <th>Faculty</th>
+                    <th>Type</th>
+                    <th>Marks</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for assessment in assessments %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ assessment.title }}</td>
+                    <td>{{ assessment.subject_name }}</td>
+                    <td>{{ assessment.faculty_name or 'Not Assigned' }}</td>
+                    <td>{{ assessment.assessment_type|capitalize }}</td>
+                    <td>{{ assessment.total_marks }}</td>
+                    <td>
+                        {% if assessment.duration_minutes %}
+                            {{ assessment.duration_minutes }} min
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="status {{ assessment.status }}">
+                            {{ assessment.status|capitalize }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" style="text-align:center;padding:30px;">
+                        No assessments available yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="{{ url_for('admin_dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student | AssessPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+<main class="main-content">
+
+    <h1>Edit Student</h1>
+    <p>Update student academic and account details.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="notice">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form class="student-form" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label>Full Name</label>
+        <input type="text" name="name" value="{{ student.name }}" maxlength="100" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" value="{{ student.email }}" maxlength="150" required>
+
+        <label>Roll Number</label>
+        <input type="text" name="roll_number" value="{{ student.roll_number }}" maxlength="50" required>
+
+        <label>Semester</label>
+        <input type="number" name="semester" value="{{ student.semester }}" min="1" max="12" required>
+
+        <label>Section</label>
+        <input type="text" name="section" value="{{ student.section or '' }}" maxlength="20">
+
+        <button class="action-btn" type="submit">Update Student</button>
+        <a href="{{ url_for('manage_students') }}">Cancel</a>
+    </form>
+
+</main>
+</body>
+</html>

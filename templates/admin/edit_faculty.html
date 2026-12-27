@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Faculty | AssessPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+<main class="main-content">
+
+    <h1>Edit Faculty Details</h1>
+    <p>Update faculty account information.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="notice">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form class="student-form" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label>Full Name</label>
+        <input type="text" name="name" value="{{ faculty_member.name }}" maxlength="100" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" value="{{ faculty_member.email }}" maxlength="150" required>
+
+        <label>Employee ID</label>
+        <input type="text" name="employee_id" value="{{ faculty_member.employee_id }}" maxlength="50" required>
+
+        <label>Department</label>
+        <input type="text" name="department" value="{{ faculty_member.department }}" maxlength="100" required>
+
+        <button class="action-btn" type="submit">Update Faculty</button>
+        <a href="{{ url_for('manage_faculty') }}">Cancel</a>
+    </form>
+
+</main>
+</body>
+</html>

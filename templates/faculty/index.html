@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Dashboard | AssessPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/faculty.css') }}">
+
+    <style>
+        .assessment-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .assessment-btn {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .assessment-btn:hover {
+            background: #3730a3;
+        }
+
+        .view-btn {
+            background: #0f766e;
+        }
+
+        .view-btn:hover {
+            background: #115e59;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">Assess<span>Pro</span></div>
+
+        <p class="menu-heading">FACULTY MENU</p>
+
+        <a class="active" href="{{ url_for('faculty_dashboard') }}">Dashboard</a>
+
+        <a href="#subjects">My Subjects</a>
+
+        <a href="{{ url_for('faculty_assessments') }}">
+            My Assessments
+        </a>
+        <a href="{{ url_for('faculty_evaluations') }}">
+    Evaluate Student Exams
+</a>
+        <a href="{{ url_for('create_assessment') }}">
+            Create Assessment
+        </a>
+
+        <div class="sidebar-bottom">
+            <p>Logged in as</p>
+            <strong>{{ session.get('name') }}</strong>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Faculty Dashboard</h1>
+                <p>Welcome back, {{ session.get('name') }}!</p>
+            </div>
+
+            <div class="faculty-label">Faculty Portal</div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <h2>Hello, {{ session.get('name') }}!</h2>
+                <p>Manage your subjects and academic assessments.</p>
+
+                <p class="faculty-info">
+                    Employee ID: {{ faculty_member.employee_id }}
+                    &nbsp; | &nbsp;
+                    Department: {{ faculty_member.department }}
+                </p>
+            </div>
+
+            <div class="welcome-icon">FC</div>
+        </section>
+
+        <h2 class="section-title">Your Overview</h2>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">SB</div>
+                <p>Assigned Subjects</p>
+                <h2>{{ total_subjects }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">AS</div>
+                <p>Total Assessments</p>
+                <h2>{{ total_assessments }}</h2>
+            </div>
+
+        </section>
+
+        <section class="recent-section" id="subjects">
+
+            <h2>My Assigned Subjects</h2>
+
+            <div class="subject-grid">
+
+                {% for subject in assigned_subjects %}
+
+                <div class="subject-card">
+                    <span class="subject-code">{{ subject.subject_code }}</span>
+                    <h3>{{ subject.subject_name }}</h3>
+                    <p>{{ subject.course_name }}</p>
+                </div>
+
+                {% else %}
+
+                <p>No subjects assigned yet. Please contact the administrator.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <section class="recent-section" id="assessments">
+
+            <h2>My Assessments</h2>
+
+            <div class="assessment-actions">
+
+                <a href="{{ url_for('create_assessment') }}"
+                   class="assessment-btn">
+                    + Create Assessment
+                </a>
+
+                <a href="{{ url_for('faculty_assessments') }}"
+                   class="assessment-btn view-btn">
+                    View All Assessments
+                </a>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Assessment</th>
+                            <th>Subject</th>
+                            <th>Type</th>
+                            <th>Marks</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for assessment in recent_assessments %}
+
+                        <tr>
+                            <td>{{ assessment.title }}</td>
+                            <td>{{ assessment.subject_name }}</td>
+                            <td>{{ assessment.assessment_type|title }}</td>
+                            <td>{{ assessment.total_marks }}</td>
+                            <td>{{ assessment.status|title }}</td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5">
+                                No assessments created yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

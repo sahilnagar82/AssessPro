@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ dashboard_title }} | AssessPro</title>
+</head>
+<body>
+    <h1>AssessPro</h1>
+    <h2>{{ dashboard_title }}</h2>
+
+    <p>Welcome, {{ session.get('name') }}!</p>
+    <p>Email: {{ session.get('email') }}</p>
+    <p>Role: {{ session.get('role') }}</p>
+
+    <form method="POST" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Logout</button>
+    </form>
+</body>
+</html>

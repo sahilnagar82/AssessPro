@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Assessments | AssessPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/faculty.css') }}">
+
+    <style>
+        .page-container { padding: 30px; }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 { margin: 0; color: #1e293b; }
+
+        .create-btn {
+            background: #4f46e5;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .create-btn:hover { background: #3730a3; }
+
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            overflow-x: auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th { background: #f8fafc; color: #475569; }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .draft { background: #fef3c7; color: #92400e; }
+        .published { background: #dcfce7; color: #166534; }
+        .closed { background: #fee2e2; color: #991b1b; }
+
+        .action-btn {
+            display: inline-block;
+            padding: 8px 11px;
+            background: #eef2ff;
+            color: #4338ca;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 2px;
+        }
+
+        .publish-btn {
+            background: #16a34a;
+            color: white;
+        }
+
+        .publish-btn:hover { background: #15803d; }
+
+        .empty-message {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
+        }
+
+        .flash-message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .flash-message.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .flash-message.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <div class="page-header">
+        <div>
+            <h1>Manage Assessments</h1>
+            <p>Create and manage your exams, assignments and practicals.</p>
+        </div>
+
+        <a href="{{ url_for('create_assessment') }}" class="create-btn">
+            + Create Assessment
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Assessment Title</th>
+                    <th>Subject</th>
+                    <th>Type</th>
+                    <th>Total Marks</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                    <th>Questions</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for assessment in assessments %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+
+                    <td><strong>{{ assessment.title }}</strong></td>
+
+                    <td>{{ assessment.subject_name }}</td>
+
+                    <td>{{ assessment.assessment_type|capitalize }}</td>
+
+                    <td>{{ assessment.total_marks }}</td>
+
+                    <td>
+                        {% if assessment.duration_minutes %}
+                            {{ assessment.duration_minutes }} min
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <span class="status {{ assessment.status }}">
+                            {{ assessment.status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <a href="{{ url_for('manage_questions', assessment_id=assessment.id) }}"
+                           class="action-btn">
+                            Manage Questions
+                        </a>
+                    </td>
+
+                    <td>
+                        {% if assessment.status == 'draft' %}
+                        <form method="POST"
+                              action="{{ url_for('publish_assessment', assessment_id=assessment.id) }}"
+                              onsubmit="return confirm('Are you sure you want to publish this assessment?');">
+
+                            <input type="hidden" name="csrf_token"
+                                   value="{{ csrf_token() }}">
+
+                            <button type="submit" class="action-btn publish-btn">
+                                Publish
+                            </button>
+                        </form>
+                        {% elif assessment.status == 'published' %}
+                            <span style="color:#16a34a;font-weight:600;">
+                                Live
+                            </span>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="9" class="empty-message">
+                        No assessments created yet.
+                        Click on Create Assessment to get started.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <br>
+
+    <a href="{{ url_for('faculty_dashboard') }}" class="action-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

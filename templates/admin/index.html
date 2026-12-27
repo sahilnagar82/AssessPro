@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | AssessPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">Assess<span>Pro</span></div>
+        <p class="menu-heading">MAIN MENU</p>
+
+        <a class="active" href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('manage_students') }}">Students</a>
+        <a href="{{ url_for('manage_faculty') }}">Faculty</a>
+        <a href="{{ url_for('manage_academics') }}">Courses</a>
+        <a href="{{ url_for('manage_academics') }}">Subjects</a>
+        <a href="{{ url_for('admin_assessments') }}">Manage Assessments</a>
+        <a href="{{ url_for('manage_enrollments') }}">
+    Student Enrollments
+</a>
+        <a href="#">Reports</a>
+
+        <div class="sidebar-bottom">
+            <p>Logged in as</p>
+            <strong>{{ session.get('name') }}</strong>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Welcome back, {{ session.get('name') }}!</p>
+            </div>
+            <div class="admin-label">Administrator</div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <h2>Welcome to AssessPro</h2>
+                <p>Manage students, faculty, courses and assessments from one place.</p>
+            </div>
+            <div class="welcome-icon">AP</div>
+        </section>
+
+        <h2 class="section-title">Platform Overview</h2>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">ST</div>
+                <p>Total Students</p>
+                <h2>{{ total_students }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">FC</div>
+                <p>Total Faculty</p>
+                <h2>{{ total_faculty }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">CR</div>
+                <p>Total Courses</p>
+                <h2>{{ total_courses }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">SB</div>
+                <p>Total Subjects</p>
+                <h2>{{ total_subjects }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon pink">AS</div>
+                <p>Total Assessments</p>
+                <h2>{{ total_assessments }}</h2>
+            </div>
+
+        </section>
+
+        <section class="recent-section">
+            <h2>Recently Registered Students</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Roll Number</th>
+                            <th>Semester</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for student in recent_students %}
+                        <tr>
+                            <td>{{ student.name }}</td>
+                            <td>{{ student.email }}</td>
+                            <td>{{ student.roll_number }}</td>
+                            <td>{{ student.semester }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4">No students registered yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>
+

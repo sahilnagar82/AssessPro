@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student | AssessPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <style>
+        .student-form {
+            max-width: 600px;
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+        .student-form label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: 600;
+        }
+        .student-form input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+        }
+        .action-btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #4145a0;
+            color: white;
+            text-decoration: none;
+            border: 0;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .notice {
+            padding: 12px;
+            background: #eef2ff;
+            margin-top: 12px;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+<body>
+    <main class="main-content">
+        <h1>Add New Student</h1>
+        <p>Enter the student's account and academic details.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="notice">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form class="student-form" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Full Name</label>
+            <input type="text" name="name" required maxlength="100">
+
+            <label>Email Address</label>
+            <input type="email" name="email" required maxlength="150">
+
+            <label>Roll Number</label>
+            <input type="text" name="roll_number" required maxlength="50">
+
+            <label>Semester</label>
+            <input type="number" name="semester" min="1" max="12" required>
+
+            <label>Section (Optional)</label>
+            <input type="text" name="section" maxlength="20">
+
+            <label>Initial Password</label>
+            <input type="password" name="password" minlength="8" required>
+
+            <button class="action-btn" type="submit">Save Student</button>
+            <a href="{{ url_for('manage_students') }}">Cancel</a>
+        </form>
+    </main>
+</body>
+</html>
